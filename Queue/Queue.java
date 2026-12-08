@@ -1,5 +1,7 @@
 package Queue;
 
+import Stack.Picture;
+
 public class Queue<Contenttype> {
     
     public class QueueNode {
@@ -48,7 +50,35 @@ public class Queue<Contenttype> {
             else {
                 return null;
             }
-        }            
+        }   
+        
+        public int anzhalWartende(){
+            int warten = 0;
+            QueueNode jetzt = Head;
+            while (jetzt != null){
+                warten++;
+                jetzt = jetzt.next;
+            }
+            return warten;
+        }
+        public void alleAusgeben(){
+            int i = anzhalWartende();
+            for (int j = 0; j < i; j++){
+                Contenttype content = this.front();
+                System.out.println(content);
+                this.dequeue();
+                this.enqueue(content);
+        }
+        }    
+        public void Kundeverlässt(){
+            int i = anzhalWartende();
+            for (int j = 0; j < i; j++){
+                Contenttype content = this.front();
+                System.out.println(content);
+                this.dequeue();
+                this.enqueue(content);
+        }
+        }   
     }
 
     

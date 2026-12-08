@@ -2,12 +2,14 @@ package Queue;
 
 public class Main {
     public static void main(String[] args) {
-        Queue<Integer> Kunden = new Queue<>();
-        Kunden.enqueue(1);
-        Kunden.enqueue(2);
-        Kunden.enqueue(3);
-        System.out.println(Kunden.front());
+        Queue<Kunden> Kunden = new Queue<>();
+        Kunden.enqueue(new Kunden(1, "Alice"));
+        Kunden.enqueue(new Kunden(2, "Bob"));
+        Kunden.enqueue(new Kunden(3, "Charlie"));
+        System.out.println("Anzahl der wartenden Kunden: " + Kunden.anzhalWartende());
+        Kunden.alleAusgeben();
+        System.out.println("Kunde an der Spitze der Warteschlange: " + Kunden.front());
         Kunden.dequeue();
-        System.out.println(Kunden.front()); 
+        System.out.println("Anzahl der wartenden Kunden nach dem Dequeue: " + Kunden.anzhalWartende());
     }    
 }
